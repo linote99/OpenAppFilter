@@ -10,6 +10,7 @@
 #include <linux/ctype.h>
 #include <linux/string.h>
 #include <linux/version.h>
+#include "fwx.h"
 #include "fwx_utils.h"
 #define MAX_DUMP_STR_LEN 256
 

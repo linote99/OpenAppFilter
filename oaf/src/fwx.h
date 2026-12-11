@@ -20,6 +20,26 @@
 #include <linux/types.h>
 #include <linux/list.h>
 #include <linux/in6.h>
+#include <linux/version.h>
+#include <linux/string.h>
+
+/*
+ * strncpy() was removed from the kernel in 7.3. Keep the exact old
+ * semantics (copy up to n bytes, zero-pad the rest) for the call sites
+ * that rely on bounded, possibly unterminated copies.
+ */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
+static inline char *oaf_strncpy(char *dest, const char *src, size_t n)
+{
+	size_t len = strnlen(src, n);
+
+	memcpy(dest, src, len);
+	if (len < n)
+		memset(dest + len, 0, n - len);
+	return dest;
+}
+#define strncpy oaf_strncpy
+#endif
 
 #define AF_FEATURE_CONFIG_FILE "/tmp/feature.cfg"
 
